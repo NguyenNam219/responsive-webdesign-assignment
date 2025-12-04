@@ -1,0 +1,282 @@
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f7fa;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* ============================================
+   HEADER STYLES
+   ============================================ */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.subtitle {
+    font-size: 1.1em;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   MOBILE FIRST STYLES (Default)
+   ============================================ */
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto 40px;
+}
+
+.box {
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 100%; /* Full width on mobile */
+}
+
+.box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.box img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 3px solid #f0f0f0;
+}
+
+.box h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 8px;
+}
+
+.box p {
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.view-indicator {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.mobile-view {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.tablet-view {
+    background-color: #3498db;
+    color: white;
+}
+
+.desktop-view {
+    background-color: #27ae60;
+    color: white;
+}
+
+/* ============================================
+   BREAKPOINT INFO
+   ============================================ */
+.breakpoint-info {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+}
+
+.info-box {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-left: 5px solid #667eea;
+}
+
+.info-box h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+}
+
+.info-box ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.info-box li {
+    padding: 8px 0;
+    color: #555;
+    border-bottom: 1px solid #eee;
+}
+
+.info-box li:last-child {
+    border-bottom: none;
+}
+
+.info-box strong {
+    color: #2c3e50;
+}
+
+/* ============================================
+   FOOTER STYLES
+   ============================================ */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #7f8c8d;
+    font-size: 0.9em;
+    border-top: 1px solid #eee;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* ============================================
+   MEDIA QUERY 1: TABLET VIEW (772px and above)
+   ============================================ */
+@media all and (min-width: 772px) {
+    .container {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+    
+    .box {
+        width: 45%; /* 45% of viewport width */
+    }
+    
+    .box img {
+        max-height: 30vh; /* No more than 30% of viewport height */
+        height: 200px; /* Fallback */
+    }
+    
+    .view-indicator {
+        display: none;
+    }
+    
+    .box::after {
+        content: "Tablet View";
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8em;
+        font-weight: bold;
+        margin-top: 10px;
+        background-color: #3498db;
+        color: white;
+    }
+}
+
+/* ============================================
+   MEDIA QUERY 2: LARGE SCREEN VIEW (998px and above)
+   ============================================ */
+@media all and (min-width: 998px) {
+    .container {
+        flex-wrap: nowrap;
+    }
+    
+    .box {
+        width: 30%; /* 30% of viewport width */
+    }
+    
+    .box::after {
+        content: "Desktop View";
+        background-color: #27ae60;
+    }
+    
+    body {
+        padding: 30px;
+    }
+    
+    header {
+        padding: 30px;
+    }
+    
+    header h1 {
+        font-size: 3em;
+    }
+}
+
+/* ============================================
+   ADDITIONAL RESPONSIVE ENHANCEMENTS
+   ============================================ */
+@media (max-width: 771px) {
+    .box::after {
+        content: "Mobile View";
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8em;
+        font-weight: bold;
+        margin-top: 10px;
+        background-color: #e74c3c;
+        color: white;
+    }
+    
+    .view-indicator {
+        display: none;
+    }
+}
+
+/* High contrast for accessibility */
+@media (prefers-contrast: high) {
+    .box {
+        border: 2px solid #000;
+    }
+    
+    .box h2 {
+        color: #000;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .box {
+        transition: none;
+    }
+    
+    .box:hover {
+        transform: none;
+    }
+}

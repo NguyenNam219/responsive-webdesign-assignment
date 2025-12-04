@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Web Design Assignment</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Responsive Layout Demo</h1>
+        <p class="subtitle">Resize your browser window to see the responsive layout changes</p>
+    </header>
+    
+    <main>
+        <div class="container">
+            <div class="box">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Beautiful Mountain Landscape">
+                <h2>Mountain View</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <div class="view-indicator mobile-view">Mobile View</div>
+            </div>
+            
+            <div class="box">
+                <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba" alt="Starry Night Sky">
+                <h2>Starry Night</h2>
+                <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <div class="view-indicator mobile-view">Mobile View</div>
+            </div>
+            
+            <div class="box">
+                <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b" alt="Ocean Sunset">
+                <h2>Ocean Sunset</h2>
+                <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                <div class="view-indicator mobile-view">Mobile View</div>
+            </div>
+        </div>
+        
+        <div class="breakpoint-info">
+            <div class="info-box">
+                <h3>Breakpoints:</h3>
+                <ul>
+                    <li><strong>Mobile:</strong> &lt; 772px (1 column)</li>
+                    <li><strong>Tablet:</strong> ≥ 772px (2 columns, images ≤ 30vh)</li>
+                    <li><strong>Desktop:</strong> ≥ 998px (3 columns)</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>Responsive Web Design Assignment &copy; 2023</p>
+        <p>Media Queries: 772px and 998px breakpoints</p>
+    </footer>
+</body>
+</html>
